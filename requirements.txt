@@ -1,0 +1,7 @@
+nvdlib
+python-dotenv
+langchain
+langchain-google-genai
+streamlit
+schedule
+pydantic

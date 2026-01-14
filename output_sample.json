@@ -1,0 +1,34 @@
+[
+    {
+        "id": "CVE-2026-0861",
+        "cvss": "HIGH",
+        "description": "Passing too large an alignment to the memalign suite of functions (memalign, posix_memalign, aligned_alloc, valloc, pvalloc) in the GNU C Library version 2.30 to 2.42 may result in an integer overflow, which could consequently result in a heap corruption.",
+        "published": "2026-01-14T21:15:52.617",
+        "ai_analysis": "The GNU C Library (glibc) is a fundamental component of many Linux-based operating systems, which are extensively used in Operational Technology (OT) and Industrial Control Systems (ICS) environments. This includes HMIs, SCADA servers, industrial gateways, and embedded controllers. A heap corruption vulnerability in such a core library, if exploited, could lead to denial of service, arbitrary code execution, or other critical system failures. This poses a significant threat to the availability, integrity, and potentially confidentiality of industrial operations, as it could disrupt critical processes or allow an attacker to gain control over industrial assets.",
+        "affected_components": [
+            "Linux-based HMIs",
+            "SCADA servers running Linux",
+            "Industrial gateways running Linux",
+            "Embedded controllers utilizing GNU C Library versions 2.30 to 2.42"
+        ]
+    },
+    {
+        "id": "CVE-2026-0959",
+        "cvss": "MEDIUM",
+        "description": "IEEE 802.11 protocol dissector crash in Wireshark 4.6.0 to 4.6.2 and 4.4.0 to 4.4.12 allows denial of service",
+        "published": "2026-01-14T21:15:52.753",
+        "ai_analysis": "The vulnerability affects Wireshark, a widely used network protocol analyzer in Operational Technology (OT) environments. A denial of service (crash) in Wireshark, particularly when analyzing IEEE 802.11 (Wi-Fi) traffic, could disrupt critical network troubleshooting, monitoring, and incident response activities performed by OT engineers and cybersecurity personnel. This could lead to delays in identifying and resolving operational issues or detecting security threats within industrial control systems and factory environments, where Wi-Fi is increasingly used for mobile HMIs, remote access, or specific sensor networks.",
+        "affected_components": []
+    },
+    {
+        "id": "CVE-2026-0961",
+        "cvss": "MEDIUM",
+        "description": "BLF file parser crash in Wireshark 4.6.0 to 4.6.2 and 4.4.0 to 4.4.12 allows denial of service",
+        "published": "2026-01-14T21:15:53.063",
+        "ai_analysis": "This vulnerability affects Wireshark, a widely used network protocol analyzer in OT/ICS environments. A denial of service (DoS) in the BLF file parser could prevent OT engineers or cybersecurity analysts from effectively analyzing captured industrial network traffic, including CAN bus data. This disruption could hinder incident response, troubleshooting, or security monitoring efforts, potentially delaying the resolution of critical operational issues or security incidents within factory environments or critical infrastructure.",
+        "affected_components": [
+            "Wireshark",
+            "Industrial network analysis tools"
+        ]
+    }
+]
