@@ -1,11 +1,12 @@
 import json
 import time
 
-from config import Config
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel, Field
+
+from config import Config
 
 
 # Define the expected JSON structure for the LLM output
@@ -135,31 +136,42 @@ def save_threats_to_file(new_threats, filename="data/ot_threats.json"):
 
 
 if __name__ == "__main__":
+    import datetime
+
     from cve_fetcher import fetch_latest_cves
 
-    TEST_MINUTES = 10
-    print(f"[-] Fetching CVEs from NVD (Last {TEST_MINUTES} minutes)...")
-    cves = fetch_latest_cves(lookback_minutes=TEST_MINUTES)
 
-    if not cves:
-        print(f"No CVEs found in the last {TEST_MINUTES} minutes.")
-    else:
-        print(f"\n[+] Found {len(cves)} CVEs. Pre-Analysis Summary:")
-        for cve in cves:
-            desc = (
-                cve.descriptions[0].value
-                if hasattr(cve, "descriptions") and cve.descriptions
-                else "No description"
+    while True:
+        try:
+            TEST_MINUTES = 10
+            print(
+                f"\n[-] [{datetime.datetime.now()}] Fetching CVEs (Last {TEST_MINUTES} minutes)..."
             )
-            print(f"   - ID: {cve.id}")
-            print(f"     Source: {cve.sourceIdentifier}")
-            print(f"     Desc : {desc}")
-            print("")
+            cves = fetch_latest_cves(lookback_minutes=TEST_MINUTES)
 
-        print("[-] Starting AI Analysis on fetched CVEs...")
-        results = analyze_cve_batch(cves)
+            if not cves:
+                print("No new CVEs found.")
+            else:
+                print(f"[+] Found {len(cves)} new CVEs. Running Analysis...")
 
-        print("\n[+] Final OT Threat Report:")
-        print(json.dumps(results, indent=2))
+                # Optional: specific Print Summary
+                for cve in cves:
+                    print(f"   - {cve.id} : {cve.sourceIdentifier}")
 
-        save_threats_to_file(results)
+                results = analyze_cve_batch(cves)
+
+                if results:
+                    print(f"\n[+] Final OT Threat Report ({len(results)} threats):")
+                    print(json.dumps(results, indent=2))
+                    save_threats_to_file(results)
+                    print("[+] Saved to DB.")
+
+            print("[*] Sleeping for 10 minutes...")
+            time.sleep(600)
+
+        except KeyboardInterrupt:
+            print("\n[!] Stopping Agent.")
+            break
+        except Exception as e:
+            print(f"[-] Error in main loop: {e}")
+            time.sleep(60)

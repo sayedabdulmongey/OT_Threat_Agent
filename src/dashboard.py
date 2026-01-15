@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 
 import streamlit as st
+from streamlit_autorefresh import st_autorefresh
 
 # Page Configuration
 st.set_page_config(
@@ -62,10 +63,14 @@ st.markdown(
 )
 
 # Load Data
+
+# Auto-refresh every 30 seconds
+count = st_autorefresh(interval=30 * 1000, limit=None, key="fizzbuzzcounter")
+
 DATA_FILE = "data/ot_threats.json"
 
 
-@st.cache_data(ttl=60)
+@st.cache_data(ttl=30)
 def load_data():
     if not os.path.exists(DATA_FILE):
         return []

@@ -5,3 +5,4 @@ langchain-google-genai
 streamlit
 schedule
 pydantic
+streamlit-autorefresh
