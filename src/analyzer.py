@@ -137,7 +137,7 @@ def save_threats_to_file(new_threats, filename="data/ot_threats.json"):
 if __name__ == "__main__":
     from cve_fetcher import fetch_latest_cves
 
-    TEST_MINUTES = 200
+    TEST_MINUTES = 10
     print(f"[-] Fetching CVEs from NVD (Last {TEST_MINUTES} minutes)...")
     cves = fetch_latest_cves(lookback_minutes=TEST_MINUTES)
 
